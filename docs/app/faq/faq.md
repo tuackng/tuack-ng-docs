@@ -14,3 +14,20 @@ description: Tuack-NG 使用时的常见问题。
 
 - 检查您的标程是否使用了文件 IO。除非您显式在比赛/比赛日层级关闭了文件 IO，否则在生成数据和测试时默认开启文件 IO。
   详见：[测试配置 - 文件 IO](../test/config#文件-io)
+- 检查您的标程中的文件 IO 是否写错了目标文件。
+
+## 我想关掉文件读写，使用标准输入输出？
+
+见 [工程配置文件](../project/config) 下的 `file-io` 相关配置。
+
+## 我想配置 Special Judge？
+
+见 [测试配置 - SPJ](../test/config#spj)。
+
+## 我可以不使用 Special Judge 吗？
+
+可以，见 [测试配置 - SPJ](../test/config#spj)，移除 `checker` 字段，或设为 `null` 即可。
+
+事实上，使用 [`gen problem`](../gen/overview#gen-problem) 生成的默认工程就没开 SPJ。
+
+在不使用 Special Judge 的情况下，会使用 Tuack-NG 自带的 Checker。该 Checker 和 CCF 赛事的默认配置一致（全文比较（过滤行末空格及文末换行））
